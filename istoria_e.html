@@ -107,7 +107,7 @@ html.locked .wrap{display:none}
   <div class="band" aria-hidden="true" style="margin-top:28px"></div>
 </div>
 <script>
-const UNITS = [{"id": "A", "letter": "Α΄", "title": "Οι Έλληνες και οι Ρωμαίοι", "range": "1–4", "ico": "⚔️", "href": "E5_A_ellines_romaioi.html", "missions": 5, "questions": 93}, {"id": "B", "letter": "Β΄", "title": "Η ρωμαϊκή αυτοκρατορία μεταμορφώνεται", "range": "5–12", "ico": "⚓", "href": "E5_B_metamorfosi.html", "missions": 9, "questions": 162}, {"id": "G", "letter": "Γ΄", "title": "Το βυζαντινό κράτος, μια δύναμη που μεγαλώνει", "range": "13–16", "ico": "⛪", "href": "E5_G_ioustinianos.html", "missions": 5, "questions": 83}, {"id": "D", "letter": "Δ΄", "title": "Το βυζαντινό κράτος και οι γειτονικοί λαοί", "range": "17–22", "ico": "🛡️", "href": null}, {"id": "E", "letter": "Ε΄", "title": "Η μεγάλη ακμή του βυζαντινού κράτους", "range": "23–27", "ico": "📚", "href": null}, {"id": "Z", "letter": "ΣΤ΄", "title": "Το Βυζάντιο παρακμάζει και υποκύπτει σε κατακτητές", "range": "28–36", "ico": "🏰", "href": null}, {"id": "H", "letter": "Ζ΄", "title": "Θέματα από τη βυζαντινή ιστορία", "range": "37–42", "ico": "🎨", "href": null}];
+const UNITS = [{"id": "A", "letter": "Α΄", "title": "Οι Έλληνες και οι Ρωμαίοι", "range": "1–4", "ico": "⚔️", "href": "E5_A_ellines_romaioi.html", "missions": 5, "questions": 93}, {"id": "B", "letter": "Β΄", "title": "Η ρωμαϊκή αυτοκρατορία μεταμορφώνεται", "range": "5–12", "ico": "⚓", "href": "E5_B_metamorfosi.html", "missions": 9, "questions": 162}, {"id": "G", "letter": "Γ΄", "title": "Το βυζαντινό κράτος, μια δύναμη που μεγαλώνει", "range": "13–16", "ico": "⛪", "href": "E5_G_ioustinianos.html", "missions": 5, "questions": 83}, {"id": "D", "letter": "Δ΄", "title": "Το βυζαντινό κράτος και οι γειτονικοί λαοί", "range": "17–22", "ico": "🛡️", "href": "E5_D_geitones.html", "missions": 7, "questions": 124}, {"id": "E", "letter": "Ε΄", "title": "Η μεγάλη ακμή του βυζαντινού κράτους", "range": "23–27", "ico": "📚", "href": "E5_E_akmi.html", "missions": 6, "questions": 99}, {"id": "Z", "letter": "ΣΤ΄", "title": "Το Βυζάντιο παρακμάζει και υποκύπτει σε κατακτητές", "range": "28–36", "ico": "🏰", "href": null}, {"id": "H", "letter": "Ζ΄", "title": "Θέματα από τη βυζαντινή ιστορία", "range": "37–42", "ico": "🎨", "href": null}];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const stars = id => { try { const p = JSON.parse(localStorage.getItem('istoria-e-' + id)) || {}; return Object.values(p).reduce((a, b) => a + (+b || 0), 0); } catch (e) { return 0; } };
 let got = 0, max = 0;
@@ -128,5 +128,6 @@ const paint = () => { const d = document.documentElement.dataset.theme === 'dark
 tb.onclick = () => { const d = document.documentElement.dataset.theme === 'dark'; if (d) delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = 'dark'; try { localStorage.setItem('istoria-e-theme', d ? 'light' : 'dark'); } catch (e) {} paint(); };
 paint();
 </script>
+
 </body>
 </html>
