@@ -73,6 +73,13 @@ details ol{margin:6px 0 2px;padding-left:22px;display:grid;gap:3px;font-size:.88
 .news .tx b{font-size:1rem}
 .news .go{margin-left:auto;color:var(--gold);font-size:1.3rem;flex:none}
 @media (prefers-reduced-motion:reduce){.newtag{animation:none}}
+.feature{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;margin-top:12px;padding:12px 14px;border-radius:18px;border:2px solid var(--line);background:var(--glaze-2);text-decoration:none;color:var(--cream)}
+.feature:hover{border-color:var(--clay)}
+.feature .fic{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:1.7rem;background:var(--glaze-3);box-shadow:0 0 0 3px var(--glaze-2),0 0 0 5px var(--line)}
+.feature .tx{display:grid;gap:2px;min-width:0}
+.feature b{font-size:1.05rem}
+.feature small{font-size:.84rem;color:var(--muted);line-height:1.35}
+.feature .go{color:var(--clay-soft);font-size:1.3rem}
 .note{margin-top:30px;padding:14px 16px;border-radius:14px;border:1.5px dashed var(--line);font-size:.86rem;color:var(--muted);text-align:center;line-height:1.55}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -200,7 +207,11 @@ const out = [];
 });
 const fresh = UNITS.filter(isNew).sort((a, b) => b.n - a.n)[0];
 const news = fresh ? `<a class="news" href="${esc(fresh.href)}" data-n="${fresh.n}"><span class="ic" aria-hidden="true">🎉</span><span class="tx"><small>ΜΟΛΙΣ ΠΡΟΣΤΕΘΗΚΕ</small><b>Ενότητα ${fresh.n} · ${esc(fresh.title)}</b></span><span class="go" aria-hidden="true">➜</span></a>` : '';
-document.getElementById('units').innerHTML = news + out.join('');
+const MAP_ADDED = '2026-11-23';
+const mapNew = (() => { const d = (Date.now() - new Date(MAP_ADDED + 'T00:00:00').getTime()) / 864e5; return d >= 0 && d < NEW_DAYS && !seen().includes('map'); })();
+const mapCard = `<a class="feature" href="mythmap.html" data-map="1"><span class="fic" aria-hidden="true">🗺️</span><span class="tx"><b>Ο χάρτης των μύθων${mapNew ? '<span class="newtag">ΝΕΟ</span>' : ''}</b><small>Όλοι οι τόποι των ενοτήτων σε έναν χάρτη, και το παιχνίδι «Βρες τον τόπο»</small></span><span class="go" aria-hidden="true">➜</span></a>`;
+document.getElementById('units').innerHTML = news + mapCard + out.join('');
+document.getElementById('units').addEventListener('click', e => { if (e.target.closest('a[data-map]')) markSeen('map'); });
 document.getElementById('units').addEventListener('click', e => { const a = e.target.closest('a[data-n]'); if (a) markSeen(+a.dataset.n); });
 </script>
 
@@ -212,6 +223,7 @@ document.getElementById('units').addEventListener('click', e => { const a = e.ta
 const U = 'menu';
 const send = (p, t) => { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({path: U + '/' + p, title: t || (U + '/' + p), event: true}); } catch(e){} };
 document.addEventListener('click', e => {
+  if (e.target.closest('a[data-map]')) { send('open-map'); return; }
   const a = e.target.closest('a[data-n]'); if (!a) return;
   send((a.classList.contains('news') ? 'news-click/E' : 'open-unit/E') + a.dataset.n);
 }, true);
